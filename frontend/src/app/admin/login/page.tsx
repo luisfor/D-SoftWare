@@ -15,8 +15,13 @@ const loginSchema = z.object({
 
 type LoginFormData = z.infer<typeof loginSchema>;
 
+import { useAuth } from '@/context/AuthContext';
+
+// ... imports
+
 export default function LoginPage() {
     const router = useRouter();
+    const { login } = useAuth(); // Use auth context
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
 
@@ -32,19 +37,18 @@ export default function LoginPage() {
         setIsLoading(true);
         setError('');
         try {
+            console.log('Login Page: Sending request to API...');
             const response = await api.post('/auth/login', data);
+            console.log('Login Page: API Response received:', response.status);
             const { token, user } = response.data;
 
-            // Store token and redirect
-            localStorage.setItem('token', token);
-            localStorage.setItem('user', JSON.stringify(user));
-            // Set a cookie for middleware (optional, but good for server components)
-            document.cookie = `token=${token}; path=/; max-age=28800; SameSite=Strict`;
+            // Use context to login (handles storage and redirect)
+            console.log('Login Page: Calling context login...');
+            login(token, user);
+            console.log('Login Page: Context login called.');
 
-            router.push('/admin/dashboard');
         } catch (err: any) {
             setError(err.response?.data?.message || 'Error al iniciar sesión');
-        } finally {
             setIsLoading(false);
         }
     };
@@ -52,14 +56,17 @@ export default function LoginPage() {
     return (
         <div className="min-h-screen flex items-center justify-center bg-[#0F172A] relative overflow-hidden">
             {/* Background Effects */}
-            <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-                <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px]" />
-                <div className="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-purple-500/10 rounded-full blur-[100px]" />
+            {/* Background Image */}
+            <div
+                className="absolute top-0 left-0 w-full h-full z-0 bg-cover bg-center blur-[6px] scale-[1.02]" // Added blur and slight scale to avoid edge bleeding
+                style={{ backgroundImage: "url('/login-bg-v2.png')" }}
+            >
+                <div className="absolute inset-0 bg-black/60" /> {/* Darkened overlay significantly */}
             </div>
 
-            <div className="bg-white/5 backdrop-blur-xl p-8 rounded-2xl shadow-2xl w-full max-w-md border border-white/10 relative z-10">
+            <div className="bg-[#0f172a]/80 backdrop-blur-2xl p-8 rounded-2xl shadow-2xl w-full max-w-md border border-white/10 relative z-10 mx-4">
                 <div className="text-center mb-8">
-                    <div className="w-16 h-16 bg-gradient-to-tr from-primary to-blue-400 rounded-full flex items-center justify-center mx-auto mb-4 text-white text-2xl shadow-lg shadow-primary/20">
+                    <div className="w-16 h-16 bg-gradient-to-tr from-primary to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white text-2xl shadow-lg shadow-primary/30 ring-4 ring-primary/20">
                         <FaLock />
                     </div>
                     <h1 className="text-2xl font-bold text-white tracking-tight">Acceso Administrativo</h1>

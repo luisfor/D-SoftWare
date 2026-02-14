@@ -2,14 +2,14 @@ import { DataTypes, Model } from 'sequelize';
 import sequelize from '../config/database';
 
 class User extends Model {
-    public id!: number;
-    public email!: string;
-    public password!: string;
-    public name!: string;
+    declare public id: number;
+    declare public email: string;
+    declare public password: string;
+    declare public name: string;
 
     // Timestamps
-    public readonly createdAt!: Date;
-    public readonly updatedAt!: Date;
+    declare public readonly createdAt: Date;
+    declare public readonly updatedAt: Date;
 }
 
 User.init({

@@ -43,9 +43,7 @@ export const createArticle = async (req: Request, res: Response) => {
         // Assume user is attached to req from auth middleware
         const authorId = (req as any).user.id;
 
-        if (!title || !content) {
-            return res.status(400).json({ message: 'Title and content are required' });
-        }
+        // Validation handled by Zod Middleware
 
         const slug = generateSlug(title) + '-' + Date.now(); // Ensure uniqueness
 
@@ -61,7 +59,8 @@ export const createArticle = async (req: Request, res: Response) => {
 
         res.status(201).json(newArticle);
     } catch (error) {
-        res.status(500).json({ message: 'Error creating article', error });
+        console.error('Create article error:', error);
+        res.status(500).json({ message: 'Failed to create article.' });
     }
 };
 
@@ -69,9 +68,8 @@ export const updateArticle = async (req: Request, res: Response) => {
     try {
         const { id } = req.params;
         const articleId = parseInt(id as string);
-        if (isNaN(articleId)) {
-            return res.status(400).json({ message: 'Invalid article ID' });
-        }
+        // ID validation handled by Zod Middleware
+
         const { title, content, excerpt, coverImage, isActive } = req.body;
 
         const article = await Article.findByPk(articleId);
@@ -92,17 +90,16 @@ export const updateArticle = async (req: Request, res: Response) => {
         await article.save();
         res.json(article);
     } catch (error) {
-        res.status(500).json({ message: 'Error updating article', error });
+        console.error('Update article error:', error);
+        res.status(500).json({ message: 'Failed to update article.' });
     }
 };
 
 export const deleteArticle = async (req: Request, res: Response) => {
     try {
         const { id } = req.params;
+        // ID validation handled by Zod Middleware
         const articleId = parseInt(id as string);
-        if (isNaN(articleId)) {
-            return res.status(400).json({ message: 'Invalid article ID' });
-        }
 
         const article = await Article.findByPk(articleId);
 
@@ -113,6 +110,7 @@ export const deleteArticle = async (req: Request, res: Response) => {
         await article.destroy();
         res.json({ message: 'Article deleted successfully' });
     } catch (error) {
-        res.status(500).json({ message: 'Error deleting article', error });
+        console.error('Delete article error:', error);
+        res.status(500).json({ message: 'Failed to delete article.' });
     }
 };

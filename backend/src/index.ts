@@ -1,12 +1,12 @@
+import 'dotenv/config'; // Load env vars before other imports
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import path from 'path';
 import authRoutes from './routes/authRoutes';
 import articleRoutes from './routes/articleRoutes';
 
-// Load environment variables
-dotenv.config({ path: path.resolve(process.cwd(), '.env') });
+// Load environment variables (Moved to top via import 'dotenv/config')
+// dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
 const app = express();
 const port = process.env.PORT || 3001;
