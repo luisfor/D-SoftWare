@@ -1,40 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# 🚀 D-Software - Soluciones Digitales de Alto Impacto
 
-## Getting Started
+Plataforma corporativa moderna diseñada para transformar la presencia digital de empresas mediante arquitecturas escalables, seguras y de alto rendimiento.
 
-First, run the development server:
+## ✨ Características Principales
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### 🌐 Experiencia de Usuario (UX/UI)
+- **Diseño Premium**: Interfaz moderna con paleta de colores corporativa (Midnight Blue & Cyan).
+- **Animaciones Fluidas**: Integración de `Framer Motion` para transiciones suaves y `React CountUp` para métricas dinámicas.
+- **Carruseles Interactivos**: Implementación de `Swiper.js` para la sección de Casos de Éxito y Testimonios, con soporte touch y responsive.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 💼 Funcionalidades de Negocio
+- **Integración con WhatsApp**: Botones de llamada a la acción (CTA) conectados directamente a la API de WhatsApp con mensajes contextuales personalizados por servicio y proyecto.
+- **Portafolio Dinámico**: Sección de Casos de Éxito con 6 proyectos destacados (Migraciones Cloud, Desarrollo Web, Infraestructura), presentados en un slider adaptable.
+- **Navegación Inteligente**: Barra de navegación con detección de sección activa y scroll suave.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Stack Tecnológico
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+- **Frontend**: [Next.js 16](https://nextjs.org/) (App Router)
+- **Lenguaje**: [TypeScript](https://www.typescriptlang.org/)
+- **Estilos**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **Componentes**: React Icons, Swiper, Framer Motion
+- **Base de Datos**: MariaDB con Sequelize ORM
+- **Validación**: Zod
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+## 🔒 Seguridad Implementada
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Validación Estricta (Zod)
+Todos los formularios y entradas de datos son validados con esquemas estrictos de **Zod** (`src/lib/validations.ts`) para garantizar la integridad de los datos y prevenir inyecciones.
 
-## Learn More
+### 2. Middleware de Seguridad
+Cabeceras HTTP configuradas en `middleware.ts` para protección robusta:
+- `X-XSS-Protection`: Anti-Cross-Site Scripting.
+- `X-Frame-Options`: Prevención de Clickjacking.
+- `X-Content-Type-Options`: Bloqueo de MIME-sniffing.
+- `Referrer-Policy`: Control de privacidad en referencias.
 
-To learn more about Next.js, take a look at the following resources:
+### 3. Sanitización & ORM
+Uso de **Sequelize** para consultas parametrizadas, eliminando riesgos de Inyección SQL, y sanitización automática de React contra XSS.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+## 🚀 Instalación y Despliegue
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1.  **Clonar el repositorio**:
+    ```bash
+    git clone https://github.com/tu-usuario/d-software.git
+    ```
 
-## Deploy on Vercel
+2.  **Instalar dependencias**:
+    ```bash
+    npm install
+    ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3.  **Configurar entorno**:
+    Crea un archivo `.env.local` con las credenciales de tu base de datos.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+4.  **Ejecutar en desarrollo**:
+    ```bash
+    npm run dev
+    ```
+
+5.  **Construir para producción**:
+    ```bash
+    npm run build
+    npm start
+    ```
+
+---
+© 2024 D-Software. Todos los derechos reservados.
