@@ -29,7 +29,8 @@ const sequelize = globalForDb.sequelize || new Sequelize(dbName, dbUser, dbPassw
         // ssl: {
         //     require: true,
         //     rejectUnauthorized: false 
-        // }
+        // },
+        allowPublicKeyRetrieval: true
     }
 });
 

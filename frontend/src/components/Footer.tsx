@@ -77,10 +77,17 @@ export default function Footer() {
                     <p className="text-gray-500 dark:text-gray-500 text-sm text-center md:text-left">
                         &copy; {new Date().getFullYear()} D-Software. Todos los derechos reservados.
                     </p>
-                    <div className="flex items-center gap-2 text-sm text-gray-500">
-                        <span>Desarrollado con</span>
-                        <span className="text-red-500">♥</span>
-                        <span>y Next.js</span>
+
+                    <div className="flex items-center gap-4">
+                        <Link href="/admin/login" className="text-xs text-midnight-blue/50 dark:text-sky-blue/30 hover:text-primary transition-colors flex items-center gap-1" aria-label="Admin Access">
+                            <span className="w-2 h-2 rounded-full bg-current"></span> Admin
+                        </Link>
+
+                        <div className="flex items-center gap-2 text-sm text-gray-500">
+                            <span>Desarrollado con</span>
+                            <span className="text-red-500">♥</span>
+                            <span>y Next.js</span>
+                        </div>
                     </div>
                 </div>
             </div>

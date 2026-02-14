@@ -1,76 +1,54 @@
-# 🚀 D-Software - Soluciones Digitales de Alto Impacto
+# D-Software Monorepo
 
-Plataforma corporativa moderna diseñada para transformar la presencia digital de empresas mediante arquitecturas escalables, seguras y de alto rendimiento.
+Welcome to the **D-Software** project repository. This project is structured as a Monorepo to separate the Frontend (UI) from the Backend (API/Database).
 
-## ✨ Características Principales
+## 📂 Project Structure
 
-### 🌐 Experiencia de Usuario (UX/UI)
-- **Diseño Premium**: Interfaz moderna con paleta de colores corporativa (Midnight Blue & Cyan).
-- **Animaciones Fluidas**: Integración de `Framer Motion` para transiciones suaves y `React CountUp` para métricas dinámicas.
-- **Carruseles Interactivos**: Implementación de `Swiper.js` para la sección de Casos de Éxito y Testimonios, con soporte touch y responsive.
+- **`frontend/`**: 
+    - **Tech Stack**: Next.js 16, Tailwind CSS v4, Framer Motion.
+    - **Role**: Handles all User Interface, Pages, and Interactive Components.
+    - **Port**: 3000 (Development)
 
-### 💼 Funcionalidades de Negocio
-- **Integración con WhatsApp**: Botones de llamada a la acción (CTA) conectados directamente a la API de WhatsApp con mensajes contextuales personalizados por servicio y proyecto.
-- **Portafolio Dinámico**: Sección de Casos de Éxito con 6 proyectos destacados (Migraciones Cloud, Desarrollo Web, Infraestructura), presentados en un slider adaptable.
-- **Navegación Inteligente**: Barra de navegación con detección de sección activa y scroll suave.
+- **`backend/`**: 
+    - **Tech Stack**: Node.js, Sequelize, MariaDB.
+    - **Role**: Manages Database interactions, API logic, and Scripts.
+    - **Port**: 3306 (Database Connection)
 
-## 🛠️ Stack Tecnológico
+- **`node_modules/`**: Shared dependencies for both workspaces (do not delete).
 
-- **Frontend**: [Next.js 16](https://nextjs.org/) (App Router)
-- **Lenguaje**: [TypeScript](https://www.typescriptlang.org/)
-- **Estilos**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **Componentes**: React Icons, Swiper, Framer Motion
-- **Base de Datos**: MariaDB con Sequelize ORM
-- **Validación**: Zod
+## 🚀 Quick Start
 
-## 🔒 Seguridad Implementada
+You can run commands for both projects from this root directory:
 
-### 1. Validación Estricta (Zod)
-Todos los formularios y entradas de datos son validados con esquemas estrictos de **Zod** (`src/lib/validations.ts`) para garantizar la integridad de los datos y prevenir inyecciones.
+### Frontend
+Start the Next.js development server:
+```bash
+npm run dev:frontend
+```
 
-### 2. Middleware de Seguridad
-Cabeceras HTTP configuradas en `middleware.ts` para protección robusta:
-- `X-XSS-Protection`: Anti-Cross-Site Scripting.
-- `X-Frame-Options`: Prevención de Clickjacking.
-- `X-Content-Type-Options`: Bloqueo de MIME-sniffing.
-- `Referrer-Policy`: Control de privacidad en referencias.
+### Backend
+- **Development Server**: `npm run dev:backend` (Port 3001)
+- **Database Sync**: `npm run db:sync` (Updates schema without data loss)
+- **Seed Admin**: `npm run db:seed` (Creates default admin user)
 
-### 3. Sanitización & ORM
-Uso de **Sequelize** para consultas parametrizadas, eliminando riesgos de Inyección SQL, y sanitización automática de React contra XSS.
+## 🔐 Credentials (Development)
 
-## 🚀 Instalación y Despliegue
+**Admin User**:
+- **Email**: `admin@dsoftware.com`
+- **Password**: `AdminSecure2024!`
+- **Login URL**: [http://localhost:3000/admin/login](http://localhost:3000/admin/login)
 
-1.  **Clonar el repositorio**:
-    ```bash
-    git clone https://github.com/tu-usuario/d-software.git
-    ```
+## 🛠 Tech Stack
 
-2.  **Instalar dependencias**:
-    ```bash
-    npm install
-    ```
+- **Frontend**: Next.js 16, Tailwind CSS, Framer Motion, Axios.
+- **Backend**: Node.js, Express, Sequelize (MariaDB), JWT, Bcrypt.
+- **Database**: MariaDB.
 
-### 4. Configuración de Base de Datos
+## 📂 Project Structure
 
-1.  **Copiar configuración**:
-    ```bash
-    cp .env.example .env.local
-    ```
-2.  **Configurar credenciales**: Edita `.env.local` con tus datos.
-3.  **Inicializar Base de Datos** (Creación automática de DB y Usuario):
-    ```bash
-    node --env-file=.env.local scripts/db-setup.js
-    ```
-4.  **Ejecutar en desarrollo**:
-    ```bash
-    npm run dev
-    ```
-
-5.  **Construir para producción**:
-    ```bash
-    npm run build
-    npm start
-    ```
+- `frontend/`: UI Code (Pages, Components, Middleware).
+- `backend/`: API Code (Models, Controllers, Routes, Config).
+- `scripts/`: Database management scripts.
 
 ---
-© 2024 D-Software. Todos los derechos reservados.
+© 2024 D-Software. Built with Next.js & Sequelize.
