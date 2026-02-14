@@ -50,9 +50,17 @@ Uso de **Sequelize** para consultas parametrizadas, eliminando riesgos de Inyecc
     npm install
     ```
 
-3.  **Configurar entorno**:
-    Crea un archivo `.env.local` con las credenciales de tu base de datos.
+### 4. Configuración de Base de Datos
 
+1.  **Copiar configuración**:
+    ```bash
+    cp .env.example .env.local
+    ```
+2.  **Configurar credenciales**: Edita `.env.local` con tus datos.
+3.  **Inicializar Base de Datos** (Creación automática de DB y Usuario):
+    ```bash
+    node --env-file=.env.local scripts/db-setup.js
+    ```
 4.  **Ejecutar en desarrollo**:
     ```bash
     npm run dev
