@@ -16,7 +16,8 @@ const loginSchema = z.object({
 type LoginFormData = z.infer<typeof loginSchema>;
 
 import { useAuth } from '@/context/AuthContext';
-
+import axios from 'axios';
+import { toast } from 'react-hot-toast';
 // ... imports
 
 export default function LoginPage() {
@@ -38,19 +39,24 @@ export default function LoginPage() {
         setError('');
         try {
             console.log('Login Page: Sending request to API...');
-            const response = await api.post('/auth/login', data);
-            console.log('Login Page: API Response received:', response.status);
+            // Call Next.js Proxy instead of direct backend
+            const response = await axios.post('/api/auth/login', {
+                email: data.email,
+                password: data.password,
+            });
+
             const { token, user } = response.data;
-
-            // Use context to login (handles storage and redirect)
-            console.log('Login Page: Calling context login...');
             login(token, user);
-            console.log('Login Page: Context login called.');
-
-        } catch (err: any) {
-            setError(err.response?.data?.message || 'Error al iniciar sesión');
+            toast.success('¡Bienvenido de nuevo!');
+            // router.push is handled in context
+        } catch (error: any) {
+            console.error('Login error:', error);
+            const message = error.response?.data?.message || 'Error al iniciar sesión';
+            toast.error(message);
+            setError(message); // Show persistent error in UI box
+        } finally {
             setIsLoading(false);
-        }
+        };
     };
 
     return (

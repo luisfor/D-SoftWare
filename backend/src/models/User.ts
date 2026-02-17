@@ -6,6 +6,8 @@ class User extends Model {
     declare public email: string;
     declare public password: string;
     declare public name: string;
+    declare public role: 'admin' | 'editor' | 'user';
+    declare public isActive: boolean;
 
     // Timestamps
     declare public readonly createdAt: Date;
@@ -32,6 +34,16 @@ User.init({
     },
     name: {
         type: DataTypes.STRING,
+        allowNull: false,
+    },
+    role: {
+        type: DataTypes.ENUM('admin', 'editor', 'user'),
+        defaultValue: 'user',
+        allowNull: false,
+    },
+    isActive: {
+        type: DataTypes.BOOLEAN,
+        defaultValue: true,
         allowNull: false,
     },
 }, {

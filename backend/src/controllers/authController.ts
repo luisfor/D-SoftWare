@@ -16,7 +16,10 @@ export const login = async (req: Request, res: Response) => {
 
         // Handle expected errors (invalid credentials)
         if (error.message === 'Credenciales inválidas') {
-            return res.status(401).json({ message: 'Credenciales inválidas' });
+            return res.status(401).json({ message: 'Contraseña incorrecta' }); // More specific if desired, or keep generic
+        }
+        if (error.message === 'Usuario no registrado') {
+            return res.status(404).json({ message: 'El usuario no está registrado.' });
         }
 
         // unexpected errors

@@ -22,7 +22,7 @@ const navLinks = [
     },
     { name: 'CURSOS', href: '#courses' },
     { name: 'TESTIMONIOS', href: '#testimonials' },
-    { name: 'BLOG', href: '#blog' },
+    { name: 'BLOG', href: '/blog' },
     { name: 'CONTÁCTANOS', href: '/contact' },
 ];
 

@@ -1,14 +1,18 @@
+import sequelize from '../config/database';
 import User from './User';
 import Article from './Article';
-
-// Define associations here if needed
-// Example: User.hasMany(Article, { foreignKey: 'authorId' });
-// Article.belongsTo(User, { foreignKey: 'authorId' });
-
+import Category from './Category';
+// Relationship: One User has many Articles
 User.hasMany(Article, { foreignKey: 'authorId', as: 'articles' });
 Article.belongsTo(User, { foreignKey: 'authorId', as: 'author' });
 
+// Relationship: One Category has many Articles
+Category.hasMany(Article, { foreignKey: 'categoryId', as: 'articles' });
+Article.belongsTo(Category, { foreignKey: 'categoryId', as: 'categoryData' });
+
 export {
+    sequelize,
     User,
-    Article
+    Article,
+    Category
 };

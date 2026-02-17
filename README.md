@@ -57,6 +57,23 @@ The system implements a secure login flow with the following features:
   - **Persistence**: Session survives page refreshes via `localStorage`.
   - **Auto-Logout**: Automatically logs out users after 20 minutes of inactivity.
   - **Protected Routes**: Middleware (currently disabled/optional) or Context-based string checks redirect unauthenticated users.
+  - **Dynamic Content**:
+    - **Homepage**: Fetches latest 3 articles from API via Server Components.
+    - **Blog**: Pagination, Search, and Category filtering.
+    - **SSR**: Optimized with `next/dynamic` for rich text editors and other client-side libs.
+
+## 🐛 Recent Fixes & Improvements
+
+- **Authentication**:
+  - Implemented correct `bcrypt` password hashing comparison.
+  - Fixed "Invalid Credentials" loop by ensuring DB hashes match input.
+- **Article Management**:
+  - Fixed `PUT` update payload structure.
+  - Resolved `document is not defined` SSR error in Editor.
+  - Added fallback images for articles without featured media.
+- **UI/UX**:
+  - Added Spanish date formatting (`es-ES`).
+  - Improved error messages for validation failures.
 
 ## 🔑 Default Credentials (Development)
 

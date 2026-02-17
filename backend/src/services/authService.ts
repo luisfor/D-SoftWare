@@ -19,7 +19,7 @@ export class AuthService {
         const user = await this.userRepository.findByEmail(email);
         if (!user) {
             console.log('AuthService: User not found');
-            throw new Error('Credenciales inválidas');
+            throw new Error('Usuario no registrado');
         }
         console.log('AuthService: User found, ID:', user.id);
 
@@ -37,9 +37,9 @@ export class AuthService {
         console.log('AuthService: generating token...');
         const secret = process.env.JWT_SECRET || 'super_secret_key_change_me';
         const token = jwt.sign(
-            { id: user.id, email: user.email, name: user.name },
+            { id: user.id, email: user.email, name: user.name, role: user.role },
             secret,
-            { expiresIn: '8h' }
+            { expiresIn: '7d' } // Extended to 7 days for persistence
         );
         console.log('AuthService: token generated');
 

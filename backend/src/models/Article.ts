@@ -7,8 +7,12 @@ class Article extends Model {
     public slug!: string;
     public content!: string;
     public excerpt!: string;
-    public coverImage!: string;
-    public isActive!: boolean;
+    public featuredImage!: string; // Renamed from coverImage
+    public category!: string; // Legacy/Display
+    public categoryId!: number; // FK
+    public videoUrl!: string;
+    public status!: 'published' | 'draft' | 'archived'; // Renamed from isActive (boolean) -> status ('published' | 'draft' | 'archived')
+    public publishedAt!: Date | null;
     public authorId!: number;
 
     // Timestamps
@@ -32,21 +36,44 @@ Article.init({
         unique: true,
     },
     content: {
-        type: DataTypes.TEXT,
+        type: DataTypes.TEXT('long'), // WordPress style for longer content
         allowNull: false,
     },
     excerpt: {
         type: DataTypes.TEXT,
         allowNull: true,
     },
-    coverImage: {
+    featuredImage: {
         type: DataTypes.STRING,
         allowNull: true,
     },
-    isActive: {
-        type: DataTypes.BOOLEAN,
-        defaultValue: false, // Default to draft
+    category: { // Legacy field, kept for backward compatibility if needed
+        type: DataTypes.STRING,
         allowNull: false,
+        defaultValue: 'General',
+    },
+    categoryId: {
+        type: DataTypes.INTEGER,
+        allowNull: true,
+        references: {
+            model: 'categories',
+            key: 'id',
+        },
+        onUpdate: 'CASCADE',
+        onDelete: 'SET NULL',
+    },
+    videoUrl: {
+        type: DataTypes.STRING,
+        allowNull: true,
+    },
+    status: {
+        type: DataTypes.ENUM('published', 'draft', 'archived'),
+        defaultValue: 'draft',
+        allowNull: false,
+    },
+    publishedAt: {
+        type: DataTypes.DATE,
+        allowNull: true,
     },
     authorId: {
         type: DataTypes.INTEGER,
@@ -55,6 +82,19 @@ Article.init({
 }, {
     sequelize,
     tableName: 'articles',
+    hooks: {
+        beforeValidate: (article: Article) => {
+            if (article.title && !article.slug) {
+                // Generate slug from title
+                article.slug = article.title
+                    .toLowerCase()
+                    .normalize("NFD").replace(/[\u0300-\u036f]/g, "") // Remove accents
+                    .replace(/[^a-z0-9]+/g, '-') // Replace non-alphanumeric with hyphens
+                    .replace(/(^-|-$)+/g, '') // Remove leading/trailing hyphens
+                    + '-' + Date.now(); // Ensure uniqueness
+            }
+        }
+    }
 });
 
 export default Article;

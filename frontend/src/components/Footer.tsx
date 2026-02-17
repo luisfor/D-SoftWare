@@ -1,7 +1,11 @@
+'use client';
+
 import Link from 'next/link';
 import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin } from 'react-icons/fa';
+import { useAuth } from '@/context/AuthContext';
 
 export default function Footer() {
+    const { isAuthenticated } = useAuth();
     return (
         <footer className="bg-gray-50 dark:bg-black pt-20 pb-10 border-t border-gray-200 dark:border-gray-900">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -79,9 +83,15 @@ export default function Footer() {
                     </p>
 
                     <div className="flex items-center gap-4">
-                        <Link href="/admin/login" className="text-xs text-midnight-blue/50 dark:text-sky-blue/30 hover:text-primary transition-colors flex items-center gap-1" aria-label="Admin Access">
-                            <span className="w-2 h-2 rounded-full bg-current"></span> Admin
-                        </Link>
+                        {isAuthenticated ? (
+                            <Link href="/admin/dashboard" className="text-xs text-primary hover:text-accent transition-colors flex items-center gap-1 font-semibold" aria-label="Admin Dashboard">
+                                <span className="w-2 h-2 rounded-full bg-green-500"></span> D-Software
+                            </Link>
+                        ) : (
+                            <Link href="/admin/login" className="text-xs text-midnight-blue/50 dark:text-sky-blue/30 hover:text-primary transition-colors flex items-center gap-1" aria-label="Admin Access">
+                                <span className="w-2 h-2 rounded-full bg-current"></span> Admin
+                            </Link>
+                        )}
 
                         <div className="flex items-center gap-2 text-sm text-gray-500">
                             <span>Desarrollado con</span>

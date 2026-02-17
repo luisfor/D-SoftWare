@@ -27,7 +27,18 @@ app.get('/', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/articles', articleRoutes);
 
+import userRoutes from './routes/userRoutes';
+app.use('/api/users', userRoutes);
+
+import uploadRoutes from './routes/uploadRoutes';
+import categoryRoutes from './routes/categoryRoutes';
+
+app.use('/api/upload', uploadRoutes);
+app.use('/api/categories', categoryRoutes);
+app.use('/uploads', express.static(path.join(process.cwd(), 'public/uploads')));
+
 // Start Server
 app.listen(port, () => {
     console.log(`🚀 Backend Server running at http://localhost:${port}/`);
 });
+// Force Reload
