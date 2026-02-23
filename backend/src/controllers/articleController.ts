@@ -1,7 +1,5 @@
 import { Request, Response } from 'express';
-import Article from '../models/Article';
-import User from '../models/User';
-import Category from '../models/Category';
+import { Article, User, Category } from '../models';
 
 // Helper to generate slug from title (Legacy support if needed, but Model handles it now)
 const generateSlug = (title: string) => {

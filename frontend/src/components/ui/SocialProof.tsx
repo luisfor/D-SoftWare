@@ -74,15 +74,20 @@ export default function SocialProof() {
                     </h2>
 
                     <div className="flex flex-col items-center gap-2">
-                        <span className="text-xl font-bold text-white tracking-widest">EXCELENTE</span>
-                        <div className="flex text-[#FABB05] text-2xl gap-1">
-                            <FaStar /><FaStar /><FaStar /><FaStar /><FaStar />
+                        <span className="text-xl font-bold text-white tracking-[0.2em]">EXCELENTE</span>
+                        <div className="flex items-center gap-3">
+                            <div className="flex text-[#FABB05] text-[27px] gap-1 drop-shadow-sm">
+                                <FaStar /><FaStar /><FaStar /><FaStar /><FaStar />
+                            </div>
+                            <span className="text-gray-300 font-medium text-[13px] bg-white/5 py-1 px-3.5 rounded-full border border-white/10 shadow-sm backdrop-blur-md">
+                                4.9/5 promedio real
+                            </span>
                         </div>
-                        <div className="flex items-center gap-2 text-gray-400 text-sm mt-1">
+                        <div className="flex items-center gap-2 text-gray-400 text-sm mt-3">
                             <span>A base de <strong>120+ reseñas</strong> en</span>
-                            <div className="flex items-center gap-1 bg-white px-2 py-0.5 rounded shadow-sm">
-                                <FaGoogle className="text-lg" />
-                                <span className="font-bold text-gray-600">Google</span>
+                            <div className="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-md shadow-md border border-gray-200/50">
+                                <FaGoogle className="text-[17px] text-[#4285F4]" />
+                                <span className="font-extrabold text-gray-800 tracking-tight text-[13px]">Google</span>
                             </div>
                         </div>
                     </div>
@@ -111,10 +116,10 @@ export default function SocialProof() {
                         className="reviews-swiper !pb-12"
                     >
                         {reviews.map((review) => (
-                            <SwiperSlide key={review.id} className="h-full">
-                                <div className="bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-[#00BFFF]/10 hover:border-[#00BFFF]/50 transition-all duration-300 h-full flex flex-col group relative overflow-hidden">
+                            <SwiperSlide key={review.id} className="h-full py-3 px-1">
+                                <div className="bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-[#00BFFF]/10 hover:border-[#00BFFF]/30 hover:-translate-y-[6px] hover:shadow-[0_25px_60px_rgba(0,0,0,0.35)] transition-all duration-[280ms] ease h-full flex flex-col group relative overflow-hidden">
                                     {/* Hover Glow */}
-                                    <div className="absolute inset-0 bg-[#00BFFF]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                                    <div className="absolute inset-0 bg-[#00BFFF]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-[280ms] ease pointer-events-none"></div>
 
                                     {/* Google Icon Badge */}
                                     <div className="absolute top-6 right-6 bg-white p-1.5 rounded-full shadow-md z-10">
@@ -122,7 +127,7 @@ export default function SocialProof() {
                                     </div>
 
                                     {/* Quote Icon */}
-                                    <FaQuoteLeft className="text-[#00BFFF]/20 text-4xl mb-6 relative z-10" />
+                                    <FaQuoteLeft className="text-[#00BFFF]/30 drop-shadow-[0_0_8px_rgba(0,191,255,0.3)] text-[39px] mb-6 relative z-10 transition-colors duration-[280ms] ease group-hover:text-[#00BFFF]/40" />
 
                                     {/* Content */}
                                     <p className="text-gray-300 text-sm leading-relaxed mb-6 flex-grow relative z-10">
@@ -131,8 +136,8 @@ export default function SocialProof() {
 
                                     {/* User Info */}
                                     <div className="flex items-center gap-4 mt-auto relative z-10 border-t border-white/5 pt-6">
-                                        <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#00BFFF]/20 group-hover:border-[#00BFFF] transition-colors duration-300">
-                                            <img src={review.image} alt={review.name} className="w-full h-full object-cover" />
+                                        <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#00BFFF]/20 group-hover:border-[#00BFFF] transition-colors duration-[280ms] ease shrink-0">
+                                            <img src={review.image} alt={review.name} className="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-[280ms] ease" />
                                         </div>
                                         <div>
                                             <h4 className="font-bold text-white text-sm group-hover:text-[#00BFFF] transition-colors">{review.name}</h4>
@@ -150,10 +155,10 @@ export default function SocialProof() {
                     </Swiper>
 
                     {/* Custom Navigation Arrows */}
-                    <button className="swiper-button-prev-custom absolute top-1/2 -left-4 md:-left-12 transform -translate-y-1/2 z-20 bg-[#0B1120]/80 border border-[#00BFFF]/30 text-[#00BFFF] p-3 rounded-full hover:bg-[#00BFFF] hover:text-white transition-all duration-300 backdrop-blur-sm hidden md:block">
+                    <button className="swiper-button-prev-custom absolute top-1/2 -left-4 md:-left-12 transform -translate-y-1/2 z-20 bg-[#0B1120]/80 border border-[#00BFFF]/30 text-[#00BFFF] p-3 rounded-full hover:bg-[#00BFFF] hover:text-white hover:scale-[1.08] hover:shadow-[0_0_0_4px_rgba(56,189,248,0.15)] transition-all duration-[250ms] ease-out backdrop-blur-sm hidden md:block">
                         <FaChevronLeft size={20} />
                     </button>
-                    <button className="swiper-button-next-custom absolute top-1/2 -right-4 md:-right-12 transform -translate-y-1/2 z-20 bg-[#0B1120]/80 border border-[#00BFFF]/30 text-[#00BFFF] p-3 rounded-full hover:bg-[#00BFFF] hover:text-white transition-all duration-300 backdrop-blur-sm hidden md:block">
+                    <button className="swiper-button-next-custom absolute top-1/2 -right-4 md:-right-12 transform -translate-y-1/2 z-20 bg-[#0B1120]/80 border border-[#00BFFF]/30 text-[#00BFFF] p-3 rounded-full hover:bg-[#00BFFF] hover:text-white hover:scale-[1.08] hover:shadow-[0_0_0_4px_rgba(56,189,248,0.15)] transition-all duration-[250ms] ease-out backdrop-blur-sm hidden md:block">
                         <FaChevronRight size={20} />
                     </button>
                 </div>
@@ -178,8 +183,9 @@ export default function SocialProof() {
                 }
                 .reviews-swiper .swiper-pagination-bullet-active {
                     background: #00BFFF !important;
-                    width: 24px;
-                    border-radius: 4px;
+                    width: 24px !important;
+                    border-radius: 999px !important;
+                    box-shadow: 0 0 10px rgba(0,191,255,0.5);
                 }
             `}</style>
         </section>

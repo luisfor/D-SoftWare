@@ -130,7 +130,6 @@ export default function EditArticlePage() {
             router.push('/admin/dashboard');
         } catch (error: any) {
             console.error('Failed to update article', error);
-            console.log('PAYLOAD SENT:', payload); // Debug payload
 
             let msg = error.response?.data?.message || 'Error al actualizar el artículo';
 

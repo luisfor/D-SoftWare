@@ -60,43 +60,46 @@ export default async function BlogSection() {
                         articles.map((post) => (
                             <article
                                 key={post.id}
-                                className="group bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-800"
+                                className="group flex flex-col bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl dark:shadow-none dark:hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.7)] border border-gray-100 dark:border-gray-800 hover:border-gray-200 dark:hover:border-gray-700 transition-all duration-[280ms] ease-out hover:-translate-y-[6px]"
                             >
-                                <div className="relative h-48 overflow-hidden">
+                                <div className="relative h-48 sm:h-52 overflow-hidden bg-gray-100 dark:bg-gray-950">
                                     <img
                                         src={post.featuredImage || '/hero_device_software.png'} // Fallback image
                                         alt={post.title}
-                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                        className="w-full h-full object-cover transition-transform duration-[300ms] ease-out group-hover:scale-[1.05]"
                                     />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                    {/* Soft bottom gradient overlay recommended for SaaS */}
+                                    <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-[280ms]"></div>
                                 </div>
 
-                                <div className="p-6">
-                                    <div className="flex items-center space-x-4 text-xs font-medium text-gray-500 dark:text-gray-400 mb-3">
-                                        <span className="flex items-center gap-1">
-                                            <FaCalendar /> {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) : 'N/A'}
+                                <div className="p-6 flex flex-col flex-grow">
+                                    <div className="flex items-center space-x-4 text-[12.5px] font-medium text-gray-500 dark:text-gray-400 mb-3.5 tracking-wide">
+                                        <span className="flex items-center gap-1.5">
+                                            <FaCalendar className="opacity-70" /> {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) : 'N/A'}
                                         </span>
-                                        <span className="flex items-center gap-1">
-                                            <FaUser /> {post.author ? post.author.name : 'D-Software'}
+                                        <span className="flex items-center gap-1.5">
+                                            <FaUser className="opacity-70" /> {post.author ? post.author.name : 'D-Software'}
                                         </span>
                                     </div>
 
-                                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 line-clamp-2 group-hover:text-primary dark:group-hover:text-accent transition-colors">
-                                        <Link href={`/blog/${post.slug}`}>
+                                    <h3 className="text-[19px] md:text-xl font-bold text-gray-900 dark:text-gray-100 mb-3 leading-snug tracking-tight line-clamp-2 group-hover:text-primary dark:group-hover:text-cyan-400 transition-colors duration-[280ms]">
+                                        <Link href={`/blog/${post.slug}`} className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
                                             {post.title}
                                         </Link>
                                     </h3>
 
-                                    <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 line-clamp-3">
+                                    <p className="text-gray-600 dark:text-gray-400 text-[14.5px] leading-relaxed mb-6 line-clamp-3">
                                         {post.excerpt || 'Sin resumen disponible.'}
                                     </p>
 
-                                    <Link
-                                        href={`/blog/${post.slug}`}
-                                        className="text-sm font-semibold text-primary hover:text-accent inline-flex items-center gap-1"
-                                    >
-                                        Leer más &rarr;
-                                    </Link>
+                                    <div className="mt-auto">
+                                        <Link
+                                            href={`/blog/${post.slug}`}
+                                            className="group/btn inline-flex items-center gap-1 text-[14.5px] font-semibold text-primary dark:text-[#00BFFF] hover:text-[#0088CC] dark:hover:text-cyan-300 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm tracking-wide"
+                                        >
+                                            Leer más <span className="transition-transform duration-200 ease-out group-hover/btn:translate-x-[3px] group-hover:translate-x-[3px] ml-0.5">&rarr;</span>
+                                        </Link>
+                                    </div>
                                 </div>
                             </article>
                         ))
