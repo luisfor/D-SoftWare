@@ -62,6 +62,16 @@ The system implements a secure login flow with the following features:
     - **Blog**: Pagination, Search, and Category filtering.
     - **SSR**: Optimized with `next/dynamic` for rich text editors and other client-side libs.
 
+## ✨ New Features
+
+- **Blog Section (SaaS Minimalist UI)**:
+  - **Dynamic Categories**: Automatically generated from published articles, with live post counts.
+  - **Real-time Client Search**: Optimized `useMemo` search engine, accent/case insensitive (`normalize("NFD")`), filtering simultaneously by Title and Excerpt.
+  - **Dynamic Sidebar**: Renders "Recent Posts" chronologically from active DB.
+  - **Smart WhatsApp CTAs**: Contact buttons in articles automatically configure the WhatsApp message including the specific post title.
+  - **Smooth Scrolling Flow**: Seamless navigation to the `/#contact` section leveraging Next.js `<Link>`.
+  - **Premium Aesthetics**: implemented 300ms ease-out transitions, ultra-soft box shadows (`0 12px 30px`), identical height flex cards, and abstract structural gradients.
+
 ## 🐛 Recent Fixes & Improvements
 
 - **Authentication**:

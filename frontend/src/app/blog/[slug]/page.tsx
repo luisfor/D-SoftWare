@@ -6,6 +6,7 @@ import api from '@/lib/api';
 import { FaCalendar, FaUser, FaArrowLeft, FaClock, FaTag, FaArrowRight } from 'react-icons/fa';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import BlogContactButton from '@/components/BlogContactButton';
 
 interface Article {
     id: number;
@@ -164,6 +165,20 @@ export default function ArticlePage() {
                         prose-li:marker:text-primary"
                         dangerouslySetInnerHTML={{ __html: article.content }}
                     />
+                </div>
+
+                {/* 3.5 Contact CTA (WhatsApp) */}
+                <div className="max-w-3xl mx-auto mt-16 px-4 sm:px-6 lg:px-8">
+                    <div className="bg-gradient-to-br from-primary to-cyan-500 p-8 md:p-10 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.15)] border border-white/10 text-center text-white relative overflow-hidden group">
+                        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.05] mix-blend-overlay"></div>
+                        <div className="relative z-10">
+                            <h3 className="font-extrabold text-2xl mb-3 tracking-tight">¿Te apasiona este tema?</h3>
+                            <p className="text-[15px] opacity-90 mb-8 leading-relaxed font-medium text-balance max-w-xl mx-auto">
+                                Transformamos el conocimiento de <span className="font-bold underline decoration-white/30 decoration-2 underline-offset-4">"{article.title}"</span> en soluciones rentables para tu negocio. Escríbenos directamente y empecemos.
+                            </p>
+                            <BlogContactButton postTitle={article.title} />
+                        </div>
+                    </div>
                 </div>
 
                 {/* 4. Related Articles Section */}
